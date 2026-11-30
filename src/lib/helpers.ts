@@ -255,21 +255,71 @@ export function buildAddresses(size: SizeInput, direction: GridDirection = GridD
   return addresses;
 }
 
-/**
- * Create a generator for cycling through a list of colors
- */
-// Their classes, bg-sample-N-500 and -200, are in src/styles/tailwind.css
-const COLORS = Array.from({ length: 40 }, (_, i) => `sample-${i + 1}`);
-export const NUMBER_OF_COLORS = COLORS.length;
+// Sample colours, in the order samples get them, each with a text colour that
+// reads on it. Their classes are in src/styles/tailwind.css
+const SAMPLE_COLORS: Array<{ bgColor: string; disabledBgColor: string; textColor: string }> = [
+  { bgColor: 'bg-sample-1-500', disabledBgColor: 'bg-sample-1-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-2-500', disabledBgColor: 'bg-sample-2-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-3-500', disabledBgColor: 'bg-sample-3-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-4-500', disabledBgColor: 'bg-sample-4-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-5-500', disabledBgColor: 'bg-sample-5-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-6-500', disabledBgColor: 'bg-sample-6-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-7-500', disabledBgColor: 'bg-sample-7-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-8-500', disabledBgColor: 'bg-sample-8-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-9-500', disabledBgColor: 'bg-sample-9-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-10-500', disabledBgColor: 'bg-sample-10-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-11-500', disabledBgColor: 'bg-sample-11-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-12-500', disabledBgColor: 'bg-sample-12-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-13-500', disabledBgColor: 'bg-sample-13-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-14-500', disabledBgColor: 'bg-sample-14-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-15-500', disabledBgColor: 'bg-sample-15-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-16-500', disabledBgColor: 'bg-sample-16-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-17-500', disabledBgColor: 'bg-sample-17-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-18-500', disabledBgColor: 'bg-sample-18-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-19-500', disabledBgColor: 'bg-sample-19-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-20-500', disabledBgColor: 'bg-sample-20-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-21-500', disabledBgColor: 'bg-sample-21-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-22-500', disabledBgColor: 'bg-sample-22-200', textColor: 'text-white' },
+  { bgColor: 'bg-sample-23-500', disabledBgColor: 'bg-sample-23-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-24-500', disabledBgColor: 'bg-sample-24-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-25-500', disabledBgColor: 'bg-sample-25-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-26-500', disabledBgColor: 'bg-sample-26-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-27-500', disabledBgColor: 'bg-sample-27-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-28-500', disabledBgColor: 'bg-sample-28-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-29-500', disabledBgColor: 'bg-sample-29-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-30-500', disabledBgColor: 'bg-sample-30-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-31-500', disabledBgColor: 'bg-sample-31-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-32-500', disabledBgColor: 'bg-sample-32-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-33-500', disabledBgColor: 'bg-sample-33-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-34-500', disabledBgColor: 'bg-sample-34-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-35-500', disabledBgColor: 'bg-sample-35-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-36-500', disabledBgColor: 'bg-sample-36-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-37-500', disabledBgColor: 'bg-sample-37-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-38-500', disabledBgColor: 'bg-sample-38-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-39-500', disabledBgColor: 'bg-sample-39-200', textColor: 'text-gray-900' },
+  { bgColor: 'bg-sample-40-500', disabledBgColor: 'bg-sample-40-200', textColor: 'text-gray-900' }
+];
+export const NUMBER_OF_COLORS = SAMPLE_COLORS.length;
 // For samples past the last colour, rather than repeating a colour
 export const SAMPLE_OVERFLOW_COLOR = 'bg-gray-500';
 
+/**
+ * The text colour that reads on a sample colour,
+ * or undefined if bgColor isn't one of SAMPLE_COLORS
+ */
+export function sampleTextColor(bgColor?: string): string | undefined {
+  return SAMPLE_COLORS.find((color) => color.bgColor === bgColor)?.textColor;
+}
+
+/**
+ * Create a generator for cycling through a list of colors
+ */
 export function backgroundColorClassNames() {
-  return cycle(COLORS.map((color) => `bg-${color}-500`));
+  return cycle(SAMPLE_COLORS.map((color) => color.bgColor));
 }
 
 export function disabledBackgroundColorClassNames() {
-  return cycle(COLORS.map((color) => `bg-${color}-200`));
+  return cycle(SAMPLE_COLORS.map((color) => color.disabledBgColor));
 }
 
 export const SECTION_GROUPS_BG_COLORS = [
