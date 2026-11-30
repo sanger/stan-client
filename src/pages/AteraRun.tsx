@@ -132,8 +132,9 @@ const LabwareAteraRunTable = (labwareForm: AnalyserLabwareForm) => {
                 <FailIcon className={`inline-block h-8 w-8 text-red-500`} />
               ))}
           </TableCell>
-          {/**Left empty until core returns Atera study ids with the scan data**/}
-          <TableCell className="break-words align-top" />
+          <TableCell className="break-words align-top">
+            {joinUnique(scanData?.workNumberData.map((data) => String(data.ateraStudyId ?? '')) ?? [])}
+          </TableCell>
         </tr>
       </TableBody>
     </Table>
