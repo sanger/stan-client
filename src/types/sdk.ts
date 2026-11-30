@@ -12,7 +12,7 @@ export type ActionFieldsFragment = { operationId: number, source: { id: number, 
 
 export type AddressPermDataFieldsFragment = { address: string, controlType: Types.ControlType | null, seconds: number | null, selected: boolean };
 
-export type AnalyserScanDataFieldsFragment = { probes: Array<string>, cellSegmentationRecorded: boolean, workNumberXeniumStudyIds: Array<{ workNumber: string, xeniumStudyId: number | null }> };
+export type AnalyserScanDataFieldsFragment = { probes: Array<string>, cellSegmentationRecorded: boolean, workNumberData: Array<{ workNumber: string, xeniumStudyId: number | null, ateraStudyId: number | null }> };
 
 export type BioRiskFieldsFragment = { code: string, enabled: boolean };
 
@@ -1207,7 +1207,7 @@ export type GetAnalyserScanDataQueryVariables = Exact<{
 }>;
 
 
-export type GetAnalyserScanDataQuery = { analyserScanData: { probes: Array<string>, cellSegmentationRecorded: boolean, workNumberXeniumStudyIds: Array<{ workNumber: string, xeniumStudyId: number | null }> } };
+export type GetAnalyserScanDataQuery = { analyserScanData: { probes: Array<string>, cellSegmentationRecorded: boolean, workNumberData: Array<{ workNumber: string, xeniumStudyId: number | null, ateraStudyId: number | null }> } };
 
 export type GetBioRisksQueryVariables = Exact<{
   includeDisabled?: boolean | null | undefined;
@@ -1545,9 +1545,10 @@ export const AddressPermDataFieldsFragmentDoc = gql`
     `;
 export const AnalyserScanDataFieldsFragmentDoc = gql`
     fragment AnalyserScanDataFields on AnalyserScanData {
-  workNumberXeniumStudyIds {
+  workNumberData {
     workNumber
     xeniumStudyId
+    ateraStudyId
   }
   probes
   cellSegmentationRecorded

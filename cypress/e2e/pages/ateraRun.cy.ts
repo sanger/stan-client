@@ -77,10 +77,10 @@ describe('Atera Run', () => {
               return HttpResponse.json({
                 data: {
                   analyserScanData: {
-                    workNumberXeniumStudyIds: [
-                      { workNumber: 'SGP1008', xeniumStudyId: 1 },
-                      { workNumber: 'SGP1008', xeniumStudyId: 2 },
-                      { workNumber: 'SGP1009', xeniumStudyId: null }
+                    workNumberData: [
+                      { workNumber: 'SGP1008', xeniumStudyId: 1, ateraStudyId: null },
+                      { workNumber: 'SGP1008', xeniumStudyId: 2, ateraStudyId: null },
+                      { workNumber: 'SGP1009', xeniumStudyId: null, ateraStudyId: null }
                     ],
                     probes: ['Atera human WTA panel', 'Atera custom panel A'],
                     cellSegmentationRecorded: variables.barcode === 'STAN-0612'
