@@ -127,9 +127,9 @@ describe('Work Allocation', () => {
       "Entering a value in 'Number of blocks', 'Number of slides' and 'Number of original samples' cells in table",
       () => {
         before(() => {
-          cy.findByTestId('SGP1008-block').type('1');
-          cy.findByTestId('SGP1008-slide').type('2');
-          cy.findByTestId('SGP1008-originalSamples').type('3').blur();
+          cy.findByTestId('SGP1008-block').clear().type('1');
+          cy.findByTestId('SGP1008-slide').clear().type('2');
+          cy.findByTestId('SGP1008-originalSamples').clear().type('3').blur();
         });
 
         it('updates the number of blocks', () => {
@@ -404,6 +404,39 @@ describe('Work Allocation', () => {
       it('keeps the add new config option form', () => {
         cy.findByText('Add New Omero Project').should('be.visible');
         cy.findByRole('button', { name: /Save/i }).should('be.visible');
+      });
+    });
+  });
+
+  context('Atera study ', () => {
+    context('Adding a valid Atera study id to an existing work', () => {
+      before(() => {
+        cy.visit('/sgp?status[]=unstarted&status[]=active&status[]=failed&status[]=completed&status[]=paused');
+        cy.findByTestId('SGP1012-ateraStudy')
+          .scrollIntoView()
+          .clear({ force: true })
+          .type('13', { force: true })
+          .blur();
+      });
+
+      it('displays the Atera Study name ', () => {
+        cy.findByText('S9013 DNAP Study name 13').should('be.visible');
+      });
+    });
+
+    context('Setting the Atera study to a non valid study id', () => {
+      before(() => {
+        cy.findByTestId('SGP1012-ateraStudy')
+          .scrollIntoView()
+          .clear({ force: true })
+          .type('312', { force: true })
+          .blur();
+      });
+      it('displays an error message', () => {
+        cy.findByText('Unknown Sequencescape study id: 312').should('be.visible');
+      });
+      it('keeps the previous atera study', () => {
+        cy.findByText('S9013 DNAP Study name 13').should('be.visible');
       });
     });
   });

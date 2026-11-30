@@ -18,6 +18,8 @@ import {
   GetWorkNumbersQuery,
   GetWorkNumbersQueryVariables,
   OmeroProject,
+  UpdateWorkAteraStudyMutation,
+  UpdateWorkAteraStudyMutationVariables,
   UpdateWorkDnapStudyMutation,
   UpdateWorkDnapStudyMutationVariables,
   UpdateWorkNumBlocksMutation,
@@ -79,8 +81,8 @@ const workHandlers = [
             return {
               work,
               comment: [WorkStatus.Failed, WorkStatus.Paused, WorkStatus.Withdrawn].includes(work.status)
-                ? sample(comments)?.text
-                : undefined
+                ? sample(comments)?.text ?? null
+                : null
             };
           }),
           treatmentTypes: [],
@@ -139,6 +141,8 @@ const workHandlers = [
       ? omeroProjectRepository.find('name', variables.omeroProject)
       : undefined;
     const dnapStudy = variables.ssStudyId ? dnapStudyRepository.find('ssId', variables.ssStudyId) : undefined;
+    const ateraStudy = variables.ateraStudyId ? dnapStudyRepository.find('ssId', variables.ateraStudyId) : undefined;
+    const xeniumStudy = variables.xeniumStudyId ? dnapStudyRepository.find('ssId', variables.xeniumStudyId) : undefined;
     const facultyLead = variables.facultyLead
       ? ReleaseDestinationRepository.find('name', variables.facultyLead)
       : undefined;
@@ -173,7 +177,18 @@ const workHandlers = [
         numOriginalSamples: variables.numOriginalSamples
       },
       {
-        associations: { workTypes, costCode, project, program, workRequester, omeroProject, dnapStudy, facultyLead },
+        associations: {
+          workTypes,
+          costCode,
+          project,
+          program,
+          workRequester,
+          omeroProject,
+          dnapStudy,
+          xeniumStudy,
+          ateraStudy,
+          facultyLead
+        },
         transient: { isRnD: variables.prefix === 'R&D' }
       }
     );
@@ -188,7 +203,7 @@ const workHandlers = [
     let comment = null;
 
     if (variables.commentId) {
-      comment = commentRepository.find('id', variables.commentId)?.text;
+      comment = commentRepository.find('id', variables.commentId)?.text ?? null;
     }
 
     if (!work) {
@@ -207,7 +222,7 @@ const workHandlers = [
       if (!work) {
         return HttpResponse.json({ errors: [{ message: `Work ${variables.workNumber} not found` }] }, { status: 404 });
       }
-      work.numBlocks = variables.numBlocks;
+      work.numBlocks = variables.numBlocks ?? 0;
       workRepository.save(work);
       return HttpResponse.json({ data: { updateWorkNumBlocks: work } }, { status: 200 });
     }
@@ -220,7 +235,7 @@ const workHandlers = [
       if (!work) {
         return HttpResponse.json({ errors: [{ message: `Work ${variables.workNumber} not found` }] }, { status: 404 });
       }
-      work.numSlides = variables.numSlides;
+      work.numSlides = variables.numSlides ?? 0;
       workRepository.save(work);
       return HttpResponse.json({ data: { updateWorkNumSlides: work } }, { status: 200 });
     }
@@ -233,7 +248,7 @@ const workHandlers = [
       if (!work) {
         return HttpResponse.json({ errors: [{ message: `Work ${variables.workNumber} not found` }] }, { status: 404 });
       }
-      work.priority = variables.priority;
+      work.priority = variables.priority ?? null;
       workRepository.save(work);
       return HttpResponse.json({ data: { updateWorkPriority: work } }, { status: 200 });
     }
@@ -333,7 +348,28 @@ const workHandlers = [
     }
     work.workTypes = workTypes;
     return HttpResponse.json({ data: { updateWorkWorkTypes: work } }, { status: 200 });
-  })
+  }),
+
+  graphql.mutation<UpdateWorkAteraStudyMutation, UpdateWorkAteraStudyMutationVariables>(
+    'UpdateWorkAteraStudy',
+    ({ variables }) => {
+      const work = workRepository.find('workNumber', variables.workNumber);
+      if (!work) {
+        return HttpResponse.json({ errors: [{ message: `Work ${variables.workNumber} not found` }] }, { status: 404 });
+      }
+      let dnapStudy = dnapStudyRepository.find('ssId', variables.ssStudyId!);
+
+      if (!dnapStudy) {
+        return HttpResponse.json(
+          { errors: [{ message: `Unknown Sequencescape study id: ${variables.ssStudyId}` }] },
+          { status: 404 }
+        );
+      }
+      work.ateraStudy = dnapStudy;
+      workRepository.save(work);
+      return HttpResponse.json({ data: { updateWorkAteraStudy: work } }, { status: 200 });
+    }
+  )
 ];
 
 export default workHandlers;
