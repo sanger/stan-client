@@ -260,6 +260,9 @@ export function buildAddresses(size: SizeInput, direction: GridDirection = GridD
  */
 // Their classes, bg-sample-N-500 and -200, are in src/styles/tailwind.css
 const COLORS = Array.from({ length: 40 }, (_, i) => `sample-${i + 1}`);
+export const NUMBER_OF_COLORS = COLORS.length;
+// For samples past the last colour, rather than repeating a colour
+export const SAMPLE_OVERFLOW_COLOR = 'bg-gray-500';
 
 export function backgroundColorClassNames() {
   return cycle(COLORS.map((color) => `bg-${color}-500`));

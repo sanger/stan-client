@@ -6,7 +6,7 @@ import {
   LabwareType,
   SlotFieldsFragment
 } from '../../types/sdk';
-import { backgroundColorClassNames } from '../helpers';
+import { backgroundColorClassNames, NUMBER_OF_COLORS, SAMPLE_OVERFLOW_COLOR } from '../helpers';
 import { orderBy } from 'lodash';
 import { Addressable, LabwareTypeName } from '../../types/stan';
 import * as slotHelper from './slotHelper';
@@ -36,7 +36,8 @@ export function labwareSamples(labware: LabwareFieldsFragment | LabwareFlaggedFi
 }
 
 /**
- * Returns a Map of sample ID to a color
+ * Returns a Map of sample ID to a color. Samples past the last color are
+ * grey, rather than repeating a color.
  *
  * @param labwares list of labwares to get colors for
  */
@@ -48,7 +49,8 @@ export function buildSampleColors(
   labwares.forEach((labware) => {
     labwareSamples(labware).forEach((value) => {
       if (!sampleColors.has(value.sample.id)) {
-        sampleColors.set(value.sample.id, colors.next().value);
+        const color = sampleColors.size < NUMBER_OF_COLORS ? colors.next().value : SAMPLE_OVERFLOW_COLOR;
+        sampleColors.set(value.sample.id, color);
       }
     });
   });
