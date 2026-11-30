@@ -500,6 +500,28 @@ describe('Sectioning Planning', () => {
           cy.findByText('STAN-0014').parent().should('have.class', 'bg-sample-4-500');
         });
       });
+
+      context('when the labware is created and the user clicks Next', () => {
+        before(() => {
+          cy.findByRole('dialog').within(() => {
+            cy.findAllByText('STAN-0013').first().click();
+            cy.findByText('A1').click();
+            cy.findByText('Done').click();
+          });
+          cy.findByTestId('section-thickness').eq(0).clear().type('5');
+          cy.findByTestId('sectioning-order').type('1');
+          cy.findByText('Create Labware').click();
+          cy.findByRole('button', { name: /Next/i }).click();
+        });
+
+        it('shows the block in the same colour on Sectioning - Confirm', () => {
+          cy.url().should('include', '/lab/sectioning/confirm');
+          cy.findAllByTestId('slot')
+            .filter((_, slot) => slot.textContent === 'STAN-0013')
+            .first()
+            .should('have.class', 'bg-sample-3-500');
+        });
+      });
     });
   });
 });
