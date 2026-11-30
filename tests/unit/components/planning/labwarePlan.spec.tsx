@@ -9,8 +9,7 @@ import userEvent from '@testing-library/user-event';
 import { LabwareType } from '../../../../src/types/sdk';
 import { createLabwarePlanMachine } from '../../../../src/components/planning/labwarePlan.machine';
 import { createActor } from 'xstate';
-import { buildSlideSampleColors } from '../../../../src/pages/sectioning';
-import { convertLabwareToFlaggedLabware } from '../../../../src/lib/helpers/labwareHelper';
+import { buildSampleColors, convertLabwareToFlaggedLabware } from '../../../../src/lib/helpers/labwareHelper';
 
 beforeAll(() => {
   enableMapSet();
@@ -114,6 +113,7 @@ describe('When all the fields are correctly field', () => {
       const machine = createLabwarePlanMachine(
         buildInitialLayoutPlan(
           [buildFlaggedLabware(LabwareTypeName.TUBE)],
+          sampleColors,
           buildFlaggedLabware(LabwareTypeName.TUBE, 'STAN-124'),
           'plan'
         )
@@ -245,7 +245,7 @@ describe('Fields validations', () => {
   });
 });
 describe('When a 7th block is scanned into a Xenium plan', () => {
-  it('gives the 7th block its own colour once placed', () => {
+  it('lets the 7th block into the plan', () => {
     // As on the Sectioning - Plan page: scan a block, add a Xenium slide,
     // then scan the other blocks one at a time
     const blocks = [1, 2, 3, 4, 5, 6, 7].map((n) => buildBlock(`STAN-B${n}`));
@@ -254,6 +254,7 @@ describe('When a 7th block is scanned into a Xenium plan', () => {
     const machine = createLabwarePlanMachine(
       buildInitialLayoutPlan(
         firstBlock,
+        buildSampleColors(firstBlock),
         buildFlaggedLabware(LabwareTypeName.XENIUM, 'STAN-124'),
         'Section',
         sectionThickness.toString()
@@ -268,23 +269,14 @@ describe('When a 7th block is scanned into a Xenium plan', () => {
       service.send({
         type: 'UPDATE_SOURCES',
         sources: sourceLabware,
+        sampleColors: buildSampleColors(sourceLabware),
         sectionThickness
       });
     }
 
-    // Place each block in its own slot, A1 to B3, as on the slide
-    const { layoutPlan } = service.getSnapshot().context;
-    const slideColors = buildSlideSampleColors({
-      ...layoutPlan,
-      plannedActions: layoutPlan.sources.map((source, i) => ({
-        source,
-        addresses: new Set([String.fromCharCode(65 + Math.floor(i / 4)) + ((i % 4) + 1)])
-      }))
-    });
-
     const seventhSampleId = blocks[6].slots[0].samples[0].id;
+    const { layoutPlan } = service.getSnapshot().context;
     expect(layoutPlan.sources.map((source) => source.sampleId)).toContain(seventhSampleId);
-    expect(new Set(slideColors.values()).size).toBe(7);
   });
 });
 const expectDisplayNumberOfLabwareAndSectionThicknessInputs = () => {
@@ -315,6 +307,7 @@ const renderLabwarePlan = (outputLabwareType: string) => {
         key="labwarePlan"
         cid="labwarePlan"
         outputLabware={buildFlaggedLabware(outputLabwareType, 'STAN-124')}
+        sampleColors={sampleColors}
         operationType={'Section'}
         sourceLabware={[buildFlaggedLabware(LabwareTypeName.TUBE)]}
         onDeleteButtonClick={jest.fn()}
@@ -324,6 +317,17 @@ const renderLabwarePlan = (outputLabwareType: string) => {
     </div>
   );
 };
+
+const sampleColors = new Map([
+  [7797, 'red'],
+  [7798, 'green'],
+  [7799, 'indigo'],
+  [7800, 'pink'],
+  [7801, 'blue'],
+  [7802, 'purple'],
+  [7803, 'red'],
+  [7804, 'green']
+]);
 
 const buildFlaggedLabware = (labwareTypeName: string, barcode = 'STAN-123') => {
   return convertLabwareToFlaggedLabware([

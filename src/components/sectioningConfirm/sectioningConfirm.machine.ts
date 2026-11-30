@@ -15,6 +15,7 @@ import { LabwareTypeName } from '../../types/stan';
 import { ClientError } from 'graphql-request';
 import { produce } from '../../dependencies/immer';
 import { SectionNumberMode } from './SectioningConfirm';
+import { buildSampleColors } from '../../lib/helpers/labwareHelper';
 import { findPlannedActionBySlotAddresses } from './confirmLabware.machine';
 
 type SectioningConfirmContext = {
@@ -288,7 +289,7 @@ export function createSectioningConfirmMachine() {
           /**New plans are added, so create LayoutPlan for all new plans and add to the list*/
           if (addedPlans.length > 0) {
             /**Create the layoutPlans for all newly added plans**/
-            const layoutPlans = buildLayoutPlans(addedPlans);
+            const layoutPlans = buildLayoutPlans(addedPlans, context.sourceLabware);
             updatedLayoutPlans = [...updatedLayoutPlans, ...layoutPlans];
           }
           return produce(context, (draft) => {
@@ -519,8 +520,10 @@ const findPlanActionByDestinationAddress = (
  * Convert the structure that comes back from core into lists of {@link LayoutPlan LayoutPlans}
  *
  * @param plans the list of plans to confirm
+ * @param sourceLabwares the list of all source labware
  */
-function buildLayoutPlans(plans: Array<FindPlanDataQuery>) {
+function buildLayoutPlans(plans: Array<FindPlanDataQuery>, sourceLabwares: Array<LabwareFlaggedFieldsFragment>) {
+  const sampleColors = buildSampleColors(sourceLabwares);
   const layoutPlans: Array<LayoutPlan> = plans.map((plan) => {
     const plannedSectionGroups: Record<string, PlannedSectionDetails> = {};
     const sources: Array<Source> = [];
@@ -547,6 +550,7 @@ function buildLayoutPlans(plans: Array<FindPlanDataQuery>) {
     });
     return {
       destinationLabware: plan.planData.destination,
+      sampleColors,
       sources: sources,
       plannedActions: Object.values(plannedSectionGroups),
       operationType: 'sectioning'
