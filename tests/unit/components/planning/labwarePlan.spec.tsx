@@ -245,7 +245,7 @@ describe('Fields validations', () => {
   });
 });
 describe('When a 7th block is scanned into a Xenium plan', () => {
-  it('lets the 7th block into the plan', () => {
+  it('lets the 7th block into the plan, in a page colour of its own', () => {
     // As on the Sectioning - Plan page: scan a block, add a Xenium slide,
     // then scan the other blocks one at a time
     const blocks = [1, 2, 3, 4, 5, 6, 7].map((n) => buildBlock(`STAN-B${n}`));
@@ -277,6 +277,9 @@ describe('When a 7th block is scanned into a Xenium plan', () => {
     const seventhSampleId = blocks[6].slots[0].samples[0].id;
     const { layoutPlan } = service.getSnapshot().context;
     expect(layoutPlan.sources.map((source) => source.sampleId)).toContain(seventhSampleId);
+    // Each block shows the colour it has on the page, and no two share one
+    expect(layoutPlan.sampleColors).toEqual(buildSampleColors(blocks));
+    expect(new Set(layoutPlan.sampleColors.values()).size).toBe(7);
   });
 });
 const expectDisplayNumberOfLabwareAndSectionThicknessInputs = () => {

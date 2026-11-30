@@ -477,6 +477,31 @@ describe('Sectioning Planning', () => {
       });
     });
   });
+
+  describe('Sample colours', () => {
+    context('when a block is removed and another one scanned after adding labware', () => {
+      before(() => {
+        cy.visit('/lab/sectioning');
+        cy.get('#labwareScanInput').type('STAN-0011{enter}');
+        cy.get('#labwareScanInput').type('STAN-0012{enter}');
+        cy.get('#labwareScanInput').type('STAN-0013{enter}');
+        selectOption('labware-type', 'SuperFrost Plus slide');
+        cy.findByText('+ Add Labware').click();
+        // Remove STAN-0012, then scan STAN-0014
+        cy.findAllByTestId('removeButton').eq(1).click();
+        cy.get('#labwareScanInput').type('STAN-0014{enter}');
+        cy.findByText('Edit Layout').click();
+      });
+
+      it('keeps the colour each block got when it was scanned', () => {
+        cy.findByRole('dialog').within(() => {
+          cy.findByText('STAN-0011').parent().should('have.class', 'bg-sample-1-500');
+          cy.findByText('STAN-0013').parent().should('have.class', 'bg-sample-3-500');
+          cy.findByText('STAN-0014').parent().should('have.class', 'bg-sample-4-500');
+        });
+      });
+    });
+  });
 });
 
 function createLabware() {
