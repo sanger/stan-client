@@ -46,6 +46,7 @@ type ProbeHybridisationAteraForm = {
   kitCosting?: SlideCosting;
   samplePrepReagentType?: string;
   samplePrepReagentLot?: string;
+  assayPrepReagentLot: string;
   probeKitCosting?: SlideCosting;
   probeLot?: string;
   probeName?: string;
@@ -63,6 +64,7 @@ type LabwareProbeSettings = {
   kitCosting?: SlideCosting;
   samplePrepReagentType?: string;
   samplePrepReagentLot?: string;
+  assayPrepReagentLot: string;
   probes: Array<ProbeLot>;
 };
 
@@ -75,7 +77,8 @@ const formInitialValues: ProbeHybridisationAteraForm = {
   workNumber: '',
   kitCosting: undefined,
   samplePrepReagentType: '',
-  samplePrepReagentLot: ''
+  samplePrepReagentLot: '',
+  assayPrepReagentLot: ''
 };
 
 // Defined at module level so the component identity is stable across parent re-renders
@@ -176,7 +179,7 @@ const LabwareProbeSettingsPanel: React.FC<{
         </div>
         <div className="mt-8 mb-8">
           <div>
-            <div className={'grid grid-cols-4 gap-x-6'}>
+            <div className={'grid lg:grid-cols-5 md:grid-cols-3 gap-x-6'}>
               <div>
                 <WorkNumberSelect
                   label={'SGP Number'}
@@ -211,6 +214,14 @@ const LabwareProbeSettingsPanel: React.FC<{
                   name={`labwareProbeSettings.${labwareProbeIndex}.samplePrepReagentLot`}
                   value={labwareProbeSettings.samplePrepReagentLot}
                   data-testid={`sample-prep-reagent-lot-${labwareProbeSettings.labware.barcode}`}
+                />
+              </div>
+              <div>
+                <FormikInput
+                  label={'Assay Prep Reagent LOT'}
+                  name={`labwareProbeSettings.${labwareProbeIndex}.assayPrepReagentLot`}
+                  value={labwareProbeSettings.assayPrepReagentLot}
+                  data-testid={`assay-prep-reagent-lot-${labwareProbeSettings.labware.barcode}`}
                 />
               </div>
             </div>
@@ -353,6 +364,7 @@ const ProbeHybridisationAtera: React.FC = () => {
       .required('Start Time is a required field')
       .label('Start Time'),
     samplePrepReagentLot: Yup.string().matches(/^\d{6}$/, 'Sample Prep Reagent Lot should be a string of 6 digits'),
+    assayPrepReagentLot: Yup.string().matches(/^\d{6}$/, 'Assay Prep Reagent Lot should be a string of 6 digits'),
     samplePrepReagentType: Yup.string(),
     workNumber: Yup.string(),
     kitCosting: Yup.string().oneOf(Object.values(SlideCosting)),
@@ -374,6 +386,9 @@ const ProbeHybridisationAtera: React.FC = () => {
             /^\d{6}$/,
             'Sample Prep Reagent Lot should be a string of 6 digits'
           ),
+          assayPrepReagentLot: Yup.string()
+            .required('Assay Prep Reagent Lot is a required field')
+            .matches(/^\d{6}$/, 'Assay Prep Reagent Lot should be a string of 6 digits'),
           samplePrepReagentType: Yup.string().required('Sample Prep Reagent Type is a required field'),
           probes: Yup.array()
             .of(
@@ -430,6 +445,7 @@ const ProbeHybridisationAtera: React.FC = () => {
                       workNumber: lps.workNumber,
                       kitCosting: lps.kitCosting,
                       reagentLot: lps.samplePrepReagentLot,
+                      assayPrepReagentLot: lps.assayPrepReagentLot,
                       reagentTypeCommentId: samplePrepReagentTypes.find(
                         (type) => type.text === lps.samplePrepReagentType
                       )?.id,
@@ -457,6 +473,7 @@ const ProbeHybridisationAtera: React.FC = () => {
                               kitCosting: prev.kitCosting,
                               samplePrepReagentType: prev.samplePrepReagentType,
                               samplePrepReagentLot: prev.samplePrepReagentLot,
+                              assayPrepReagentLot: prev.assayPrepReagentLot,
                               probes: [probeLotDefault]
                             });
                             return { ...prev, performed: currentTime, labwareProbeSettings };
@@ -567,6 +584,26 @@ const ProbeHybridisationAtera: React.FC = () => {
                                                   labwareProbeSettings: prev.labwareProbeSettings.map((lwProbe) => ({
                                                     ...lwProbe,
                                                     samplePrepReagentLot
+                                                  }))
+                                                };
+                                              });
+                                            }}
+                                          />
+                                        </div>
+                                        <div>
+                                          <FormikInput
+                                            label={'Assay Prep Reagent LOT'}
+                                            name={'assayPrepReagentLot'}
+                                            dataTestId={'assay-prep-reagent-lot'}
+                                            onChange={async (e: React.ChangeEvent<HTMLInputElement>) => {
+                                              const assayPrepReagentLot = e.target.value;
+                                              await setValues((prev) => {
+                                                return {
+                                                  ...prev,
+                                                  assayPrepReagentLot,
+                                                  labwareProbeSettings: prev.labwareProbeSettings.map((lwProbe) => ({
+                                                    ...lwProbe,
+                                                    assayPrepReagentLot
                                                   }))
                                                 };
                                               });

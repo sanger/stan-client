@@ -2617,6 +2617,8 @@ export type ProbeLot = {
 export type ProbeOperationLabware = {
   /** Optional list of slot addresses to include in operation. */
   addresses?: InputMaybe<Array<Scalars['Address']['input']>>;
+  /** Assay prep reagent lot number. */
+  assayPrepReagentLot?: InputMaybe<Scalars['String']['input']>;
   /** The barcode of the labware. */
   barcode: Scalars['String']['input'];
   /** Cassette lot number. */
