@@ -157,6 +157,18 @@ const seeds: Array<CommentFieldsFragment> = [
     text: 'Atera Select 4 slides'
   }),
   commentFactory.build({
+    category: 'Atera run QC',
+    text: 'Run terminated due to instrument error'
+  }),
+  commentFactory.build({
+    category: 'Atera run QC',
+    text: 'Run terminated due to software error'
+  }),
+  commentFactory.build({
+    category: 'Atera run QC',
+    text: 'Run paused due to error, but retry permitted completion'
+  }),
+  commentFactory.build({
     category: 'Probe QC',
     text: 'Section detached'
   }),
