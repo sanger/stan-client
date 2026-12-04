@@ -121,7 +121,7 @@ const LabwareAteraRunTable = (labwareForm: AnalyserLabwareForm) => {
             {joinUnique(samples.map((sample) => sample.tissue.externalName ?? ''))}
           </TableCell>
           <TableCell className="break-words align-top">
-            {joinUnique(scanData?.workNumberXeniumStudyIds.map((data) => data.workNumber) ?? [])}
+            {joinUnique(scanData?.workNumberData.map((data) => data.workNumber) ?? [])}
           </TableCell>
           <TableCell className="break-words align-top">{scanData?.probes.join(', ')}</TableCell>
           <TableCell className="break-words align-top">
@@ -132,8 +132,9 @@ const LabwareAteraRunTable = (labwareForm: AnalyserLabwareForm) => {
                 <FailIcon className={`inline-block h-8 w-8 text-red-500`} />
               ))}
           </TableCell>
-          {/**Left empty until core returns Atera study ids with the scan data**/}
-          <TableCell className="break-words align-top" />
+          <TableCell className="break-words align-top">
+            {joinUnique(scanData?.workNumberData.map((data) => String(data.ateraStudyId ?? '')) ?? [])}
+          </TableCell>
         </tr>
       </TableBody>
     </Table>
