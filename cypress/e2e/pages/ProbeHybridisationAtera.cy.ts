@@ -78,6 +78,24 @@ describe('Atera Probe Hybridisation', () => {
         shouldDisplaySelectedValue('kit-costing-STAN-1410', 'SGP');
       });
     });
+    context('Assay prep reagent LOT', () => {
+      context('When lot is invalid', () => {
+        before(() => {
+          cy.findByTestId('assay-prep-reagent-lot').clear().type('144222456').blur();
+        });
+        it('sets the assay prep reagent lot on the labware', () => {
+          cy.findByText('Assay Prep Reagent Lot should be a string of 6 digits').should('be.visible');
+        });
+      });
+      context('When lot is valid', () => {
+        before(() => {
+          cy.findByTestId('assay-prep-reagent-lot').clear().type('144456').blur();
+        });
+        it('sets the assay prep reagent lot on the labware', () => {
+          cy.findByTestId('assay-prep-reagent-lot-STAN-1410').should('have.value', '144456');
+        });
+      });
+    });
     context('Sample prep reagent type', () => {
       before(() => {
         selectOption('sample-prep-reagent-type', 'FFPE');
@@ -214,6 +232,7 @@ const fillInTheForm = () => {
   selectOption('costing', 'SGP');
   selectOption('sample-prep-reagent-type', 'FFPE');
   cy.findByTestId('sample-prep-reagent-lot').type('123456');
+  cy.findByTestId('assay-prep-reagent-lot').type('435676');
   selectOption('probe-name-STAN-1410-0', 'Atera APT gene expression panel');
   selectOption('probe-costing-STAN-1410-0', 'Faculty');
   cy.findByTestId('probe-lot-STAN-1410-0').type('PROBELOT_123');
