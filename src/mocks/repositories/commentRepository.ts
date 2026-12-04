@@ -158,15 +158,11 @@ const seeds: Array<CommentFieldsFragment> = [
   }),
   commentFactory.build({
     category: 'Atera run QC',
-    text: 'Run terminated due to instrument error'
+    text: 'Machine error'
   }),
   commentFactory.build({
     category: 'Atera run QC',
-    text: 'Run terminated due to software error'
-  }),
-  commentFactory.build({
-    category: 'Atera run QC',
-    text: 'Run paused due to error, but retry permitted completion'
+    text: 'Software error'
   }),
   commentFactory.build({
     category: 'Probe QC',
