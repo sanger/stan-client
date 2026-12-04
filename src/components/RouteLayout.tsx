@@ -36,6 +36,7 @@ import VisiumAnalysis from '../pages/VisiumAnalysis';
 import ProbeHybridisationXenium from '../pages/ProbeHybridisationXenium';
 import XeniumAnalyser from '../pages/XeniumAnalyser';
 import AteraRun from '../pages/AteraRun';
+import AteraRunQC from '../pages/AteraRunQC';
 import CytAssist from '../pages/CytAssist';
 import Staining from '../pages/Staining';
 import ImagingQC from '../pages/ImagingQC';
@@ -346,6 +347,16 @@ const RouteLayout = () => {
               };
             }}
             element={<AteraRun />}
+          />
+        </Route>
+        <Route element={<AuthLayout />}>
+          <Route
+            path="/lab/atera_run_qc"
+            loader={async () => {
+              const res = await stanCore.GetComments({ commentCategory: 'Atera run QC', includeDisabled: false });
+              return res.comments;
+            }}
+            element={<AteraRunQC />}
           />
         </Route>
         <Route element={<AuthLayout />}>
