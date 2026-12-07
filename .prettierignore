@@ -9,6 +9,5 @@ cypress.config.ts
 CHANGELOG.md
 README.md
 .github
-.storybook
-.prettierignore 
+.prettierignore
 build
