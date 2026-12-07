@@ -251,8 +251,8 @@ export const ReagentMultiMapper = () => {
    * These refs are passed into the Labware components so we can imperatively
    * change their state e.g. deselecting all slots
    */
-  const inputLabwareRef = useRef<LabwareImperativeRef>(null);
-  const outputLabwareRef = useRef<LabwareImperativeRef>(null);
+  const inputLabwareRef = useRef<LabwareImperativeRef>(null!);
+  const outputLabwareRef = useRef<LabwareImperativeRef>(null!);
   return (
     <div className="mt-3 space-y-8">
       <div className="grid grid-cols-2 auto-rows-auto">

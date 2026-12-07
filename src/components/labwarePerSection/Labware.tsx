@@ -228,7 +228,7 @@ const Labware = ({
   });
   const { selectedAddresses } = current.context;
 
-  const selectedAddressesRef = React.useRef<Set<string>>();
+  const selectedAddressesRef = React.useRef<Set<string>>(new Set<string>());
   const { slots, barcode, numRows, numColumns } = labware;
 
   const isFlagged = useMemo(() => {

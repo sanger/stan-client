@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import Label from './Label';
 import { Field, FieldAttributes } from 'formik';
 import { FormikErrorMessage } from './index';
