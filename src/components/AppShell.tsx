@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useContext, useRef, useState, JSX } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Authenticated, Unauthenticated } from './Authenticated';
 import { StanMobileNavLink, StanNavLink } from './nav';
@@ -29,8 +29,8 @@ function AppShell({ children }: AppShellParams) {
   const config = useContext(configContext);
   const auth = useAuth();
   const locationState = useLocation().state as LocationState;
-  const profileDropdownRef = useRef<HTMLDivElement>(null);
-  const profileButtonRef = useRef<HTMLButtonElement>(null);
+  const profileDropdownRef = useRef<HTMLDivElement>(null!);
+  const profileButtonRef = useRef<HTMLButtonElement>(null!);
 
   // Close the drop down if the user click's outside it, as well as not on the profile button
   useOnClickOutside(

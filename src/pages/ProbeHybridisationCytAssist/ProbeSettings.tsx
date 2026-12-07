@@ -16,7 +16,7 @@ const probeLotDefault = { panel: '', lot: '' };
 
 const ProbeSettings: React.FC<ProbePanelInfo> = ({ probesOptions, probeLabware, lwIndex }: ProbePanelInfo) => {
   const { values, setFieldValue } = useFormikContext<ProbeHybridisationCytAssistFormValues>();
-  const labwareRef = useRef<LabwareImperativeRef>();
+  const labwareRef = useRef<LabwareImperativeRef | null>(null);
 
   return (
     <>

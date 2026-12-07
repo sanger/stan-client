@@ -1,5 +1,5 @@
 import { LabwareFlaggedFieldsFragment } from '../../types/sdk';
-import React from 'react';
+import React, { JSX } from 'react';
 import { SampleDataTableRow } from '../dataTableColumns/sampleColumns';
 import { Dictionary, uniqBy } from 'lodash';
 import RemoveButton from '../buttons/RemoveButton';

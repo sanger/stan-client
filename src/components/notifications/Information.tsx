@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import InfoIcon from '../icons/InfoIcon';
 import variants from '../../lib/motionVariants';
 import { motion } from '../../dependencies/motion';
