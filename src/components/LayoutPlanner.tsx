@@ -5,7 +5,7 @@ import { LayoutContext, LayoutEvents } from '../lib/machines/layout';
 import { removeSourceFromSlotDest, selectDestination, selectSource } from '../lib/machines/layout/layoutEvents';
 import { buildSlotColor, buildSlotText } from '../pages/sectioning';
 import { ActorRef, MachineSnapshot } from 'xstate';
-import { Position } from '../lib/helpers';
+import { Position, sampleTextColor } from '../lib/helpers';
 import warningToast from './notifications/WarningToast';
 import { toast } from 'react-toastify';
 
@@ -48,6 +48,12 @@ const LayoutPlanner: React.FC<LayoutPlannerProps> = ({ children, actor }) => {
     }
   }, [actor, errorMessage, deselectLabwareSlots]);
 
+  // A source button is in its sample's colour, with text that reads on it
+  const sourceButtonColor = (sampleId: number) => {
+    const bgColor = layoutPlan.sampleColors.get(sampleId);
+    return `${bgColor} ${sampleTextColor(bgColor) ?? 'text-white'}`;
+  };
+
   return (
     <div>
       {children}
@@ -62,11 +68,9 @@ const LayoutPlanner: React.FC<LayoutPlannerProps> = ({ children, actor }) => {
                   onClick={() => {
                     actor.send(selectSource(source));
                   }}
-                  className={`${
-                    isEqual(source, selected) && 'ring-2 ring-offset-2 ring-gray-700'
-                  } ${layoutPlan.sampleColors.get(
+                  className={`${isEqual(source, selected) && 'ring-2 ring-offset-2 ring-gray-700'} ${sourceButtonColor(
                     source.sampleId
-                  )} text-center inline-block py-1 px-2 rounded-full text-xs text-white font-semibold cursor-pointer select-none`}
+                  )} text-center inline-block py-1 px-2 rounded-full text-xs font-semibold cursor-pointer select-none`}
                 >
                   <p>{source.labware.barcode}</p>
                   <p>{source.tissue?.externalName}</p>
@@ -116,9 +120,9 @@ const LayoutPlanner: React.FC<LayoutPlannerProps> = ({ children, actor }) => {
                     }}
                     className={`${
                       isEqual(source, selected) && 'ring-2 ring-offset-2 ring-gray-700'
-                    } ${layoutPlan.sampleColors.get(
+                    } ${sourceButtonColor(
                       source.sampleId
-                    )} text-center inline-block py-1 px-2 rounded-full text-xs text-white font-semibold cursor-pointer select-none`}
+                    )} text-center inline-block py-1 px-2 rounded-full text-xs font-semibold cursor-pointer select-none`}
                   >
                     <p>{source.labware.barcode}</p>
                     <p>{source.tissue?.externalName}</p>
