@@ -10,6 +10,7 @@ import { LabwareType } from '../../../../src/types/sdk';
 import { createLabwarePlanMachine } from '../../../../src/components/planning/labwarePlan.machine';
 import { createActor } from 'xstate';
 import { buildSampleColors, convertLabwareToFlaggedLabware } from '../../../../src/lib/helpers/labwareHelper';
+import { SAMPLE_OVERFLOW_COLOR } from '../../../../src/lib/helpers';
 
 beforeAll(() => {
   enableMapSet();
@@ -245,38 +246,24 @@ describe('Fields validations', () => {
   });
 });
 describe('When a 7th block is scanned into a Xenium plan', () => {
-  it('lets the 7th block into the plan', () => {
-    // As on the Sectioning - Plan page: scan a block, add a Xenium slide,
-    // then scan the other blocks one at a time
-    const blocks = [1, 2, 3, 4, 5, 6, 7].map((n) => buildBlock(`STAN-B${n}`));
-    const sectionThickness = 0.5;
-    const firstBlock = blocks.slice(0, 1);
-    const machine = createLabwarePlanMachine(
-      buildInitialLayoutPlan(
-        firstBlock,
-        buildSampleColors(firstBlock),
-        buildFlaggedLabware(LabwareTypeName.XENIUM, 'STAN-124'),
-        'Section',
-        sectionThickness.toString()
-      )
-    );
-    const service = createActor(machine).start();
-
-    // Scan blocks 2 to 7, sending what LabwarePlan sends each time
-    // the source table changes
-    for (let scanned = 2; scanned <= blocks.length; scanned++) {
-      const sourceLabware = blocks.slice(0, scanned);
-      service.send({
-        type: 'UPDATE_SOURCES',
-        sources: sourceLabware,
-        sampleColors: buildSampleColors(sourceLabware),
-        sectionThickness
-      });
-    }
+  it('lets the 7th block into the plan, in a page colour of its own', () => {
+    const { blocks, layoutPlan } = scanBlocksIntoXeniumPlan(7);
 
     const seventhSampleId = blocks[6].slots[0].samples[0].id;
-    const { layoutPlan } = service.getSnapshot().context;
     expect(layoutPlan.sources.map((source) => source.sampleId)).toContain(seventhSampleId);
+    // Each block shows the colour it has on the page, and no two share one
+    expect(layoutPlan.sampleColors).toEqual(buildSampleColors(blocks));
+    expect(new Set(layoutPlan.sampleColors.values()).size).toBe(7);
+  });
+});
+describe('When a 41st block is scanned into a Xenium plan', () => {
+  it('lets the 41st block into the plan, in grey once all 40 colours are used', () => {
+    const { blocks, layoutPlan } = scanBlocksIntoXeniumPlan(41);
+
+    const sampleIds = blocks.map((block) => block.slots[0].samples[0].id);
+    expect(layoutPlan.sources.map((source) => source.sampleId)).toContain(sampleIds[40]);
+    expect(layoutPlan.sampleColors.get(sampleIds[40])).toBe(SAMPLE_OVERFLOW_COLOR);
+    expect(new Set(sampleIds.slice(0, 40).map((id) => layoutPlan.sampleColors.get(id))).size).toBe(40);
   });
 });
 const expectDisplayNumberOfLabwareAndSectionThicknessInputs = () => {
@@ -347,6 +334,37 @@ const buildBlock = (barcode: string) => {
       { transient: { samplesPerSlot: 1 } }
     )
   ])[0];
+};
+
+// As on the Sectioning - Plan page: scan a block, add a Xenium slide, then
+// scan the other blocks one at a time, sending what LabwarePlan sends each
+// time the source table changes
+const scanBlocksIntoXeniumPlan = (numberOfBlocks: number) => {
+  const blocks = Array.from({ length: numberOfBlocks }, (_, i) => buildBlock(`STAN-B${i + 1}`));
+  const sectionThickness = 0.5;
+  const firstBlock = blocks.slice(0, 1);
+  const machine = createLabwarePlanMachine(
+    buildInitialLayoutPlan(
+      firstBlock,
+      buildSampleColors(firstBlock),
+      buildFlaggedLabware(LabwareTypeName.XENIUM, 'STAN-124'),
+      'Section',
+      sectionThickness.toString()
+    )
+  );
+  const service = createActor(machine).start();
+
+  for (let scanned = 2; scanned <= blocks.length; scanned++) {
+    const sourceLabware = blocks.slice(0, scanned);
+    service.send({
+      type: 'UPDATE_SOURCES',
+      sources: sourceLabware,
+      sampleColors: buildSampleColors(sourceLabware),
+      sectionThickness
+    });
+  }
+
+  return { blocks, layoutPlan: service.getSnapshot().context.layoutPlan };
 };
 
 const labwareType = (labwareTypeName: string): LabwareType | undefined => {
