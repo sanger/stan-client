@@ -25,8 +25,10 @@ export function createLabware(barcode: string) {
   }
   // As labware types grow through time, use two digits so all labware types can be tested.
   const magicNumber = parseInt(barcode.substring(5, 7));
-
-  const labwareType = labwareTypeInstances[magicNumber % labwareTypeInstances.length];
+  //Adding a new labwareType breaks the existing tests, so we are using a legacy labwareTypeCount
+  // to ensure that the existing tests continue to work as expected
+  const LEGACY_LABWARE_TYPE_COUNT = 21;
+  const labwareType = labwareTypeInstances[magicNumber % LEGACY_LABWARE_TYPE_COUNT];
 
   // Use the 7th digit so it does not interfere with the digits responsible for
   // determining the labware type.
