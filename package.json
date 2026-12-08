@@ -102,7 +102,7 @@
     "@arkweid/lefthook": "^0.7.7",
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@craco/craco": "^7.1.0",
-    "@faker-js/faker": "^8.3.1",
+    "@faker-js/faker": "^10.6.0",
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/typescript": "^7.0.1",
     "@graphql-codegen/typescript-graphql-request": "^8.0.2",
