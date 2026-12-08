@@ -24,7 +24,7 @@ const LayoutPlanner: React.FC<LayoutPlannerProps> = ({ children, actor }) => {
     return () => subscription.unsubscribe();
   }, [actor]);
 
-  const labwareRef = useRef<LabwareImperativeRef>();
+  const labwareRef = useRef<LabwareImperativeRef>(null!);
 
   const deselectLabwareSlots = React.useCallback(() => {
     labwareRef.current?.deselectAll();

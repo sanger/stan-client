@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import classNames from 'classnames';
 import { Maybe } from '../../types/sdk';
 import { extractServerErrors, ServerErrors } from '../../types/stan';

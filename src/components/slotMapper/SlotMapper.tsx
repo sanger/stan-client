@@ -345,8 +345,8 @@ const SlotMapper: React.FC<ExtendedSlotMapperProps> = ({
    * These refs are passed into the Labware components so we can imperatively
    * change their state e.g. deselecting all slots
    */
-  const inputLabwareRef = useRef<LabwareImperativeRef>(null);
-  const outputLabwareRef = useRef<LabwareImperativeRef>(null);
+  const inputLabwareRef = useRef<LabwareImperativeRef>(null!);
+  const outputLabwareRef = useRef<LabwareImperativeRef>(null!);
 
   /**
    * Callback for sending the actual copy slots event
