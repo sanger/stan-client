@@ -297,6 +297,7 @@ export const isCustomSizeLabwareType = (labwareTypeName: LabwareTypeName): boole
     LabwareTypeName.CASSETTE,
     LabwareTypeName.XENIUM,
     LabwareTypeName.SUPER_FROST_PLUS_SLIDE,
-    LabwareTypeName.SCHOTT_SLIDE
+    LabwareTypeName.SCHOTT_SLIDE,
+    LabwareTypeName.TISSUE_ADHESION_SLIDE
   ].includes(labwareTypeName);
 };
