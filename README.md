@@ -102,10 +102,6 @@ Runs prettier in the project to format the code
 
 This should be run once to initialise the git hooks in the project.
 
-### `yarn storybook`
-
-Runs [Storybook](https://storybook.js.org/docs/react/get-started/introduction). The development server will need to be simultaneously running in a separate process to build the CSS.
-
 ### `yarn build`
 
 Builds the app for production to the `build` folder.<br />
