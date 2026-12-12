@@ -34,9 +34,9 @@ const xeniumHandlers = [
       {
         data: {
           analyserScanData: {
-            workNumberXeniumStudyIds: [
-              { workNumber: 'SGP1008', xeniumStudyId: 1 },
-              { workNumber: 'SGP1009', xeniumStudyId: 2 }
+            workNumberData: [
+              { workNumber: 'SGP1008', xeniumStudyId: 1, ateraStudyId: null },
+              { workNumber: 'SGP1009', xeniumStudyId: 2, ateraStudyId: null }
             ],
             probes: [
               faker.string.alphanumeric({ length: { min: 5, max: 8 } }),

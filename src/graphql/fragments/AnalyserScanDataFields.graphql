@@ -1,7 +1,8 @@
 fragment AnalyserScanDataFields on AnalyserScanData {
-  workNumberXeniumStudyIds {
+  workNumberData {
     workNumber
     xeniumStudyId
+    ateraStudyId
   }
   probes
   cellSegmentationRecorded
