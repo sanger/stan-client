@@ -6,7 +6,14 @@
 import type { Config } from 'jest';
 
 const config: Config = {
-  preset: 'ts-jest',
+  transform: {
+    '^.+\\.tsx?$': 'ts-jest',
+    // @faker-js/faker 10 ships only ES modules, which Jest can't load as
+    // they are: babel-jest turns their import/export into require().
+    '/node_modules/@faker-js/faker/.+\\.js$': ['babel-jest', { plugins: ['@babel/plugin-transform-modules-commonjs'] }]
+  },
+  // Jest doesn't transform node_modules by default; let faker through.
+  transformIgnorePatterns: ['/node_modules/(?!@faker-js/faker/)'],
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy'
   },
