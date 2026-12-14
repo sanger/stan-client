@@ -91,10 +91,11 @@ const BlockProcessingLabwarePlan = React.forwardRef<HTMLDivElement, BlockProcess
       if (layoutPlan.sources.length !== sourceLabware.length) {
         send({
           type: 'UPDATE_SOURCES',
-          sources: sourceLabware
+          sources: sourceLabware,
+          sampleColors
         });
       }
-    }, [sourceLabware, send, layoutPlan.sources.length]);
+    }, [sourceLabware, sampleColors, send, layoutPlan.sources.length]);
 
     /**
      * Fill source barcode in form data

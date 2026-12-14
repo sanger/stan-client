@@ -289,7 +289,13 @@ export function createSectioningConfirmMachine() {
           /**New plans are added, so create LayoutPlan for all new plans and add to the list*/
           if (addedPlans.length > 0) {
             /**Create the layoutPlans for all newly added plans**/
-            const layoutPlans = buildLayoutPlans(addedPlans, context.sourceLabware);
+            // Colour by all the labware the plans came with, including labware
+            // removed on the Plan page, so each sample keeps its Plan page colour
+            const allSourceLabware = _(context.plans)
+              .flatMap((plan) => plan.planData.sources)
+              .uniqBy((source) => source.barcode)
+              .value();
+            const layoutPlans = buildLayoutPlans(addedPlans, allSourceLabware);
             updatedLayoutPlans = [...updatedLayoutPlans, ...layoutPlans];
           }
           return produce(context, (draft) => {

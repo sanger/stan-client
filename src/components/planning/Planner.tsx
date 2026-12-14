@@ -306,10 +306,12 @@ export default function Planner<M>({
   /**
    * A map of sample ID to Tailwind CSS colours.
    * Used by various components to keep the same samples the same colours within different components.
+   * Built from all scanned labware, in scan order, so a sample keeps its
+   * colour when other labware is removed.
    */
   const sampleColors: Map<number, string> = React.useMemo(() => {
-    return buildSampleColors(state.sourceLabware);
-  }, [state.sourceLabware]);
+    return buildSampleColors(state.allScannedLabware);
+  }, [state.allScannedLabware]);
 
   /**
    *  Find all labwares having fetal waste samples with collection date less than 12 weeks after scanning
