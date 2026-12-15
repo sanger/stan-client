@@ -168,8 +168,13 @@ export type AnalyserScanData = {
   cellSegmentationRecorded: Scalars['Boolean']['output'];
   /** The names of probes recorded on the labware. */
   probes: Array<Scalars['String']['output']>;
-  /** The work numbers and xenium study ids linked to the labware. */
-  workNumberXeniumStudyIds: Array<WorkNumberXeniumStudyId>;
+  /** The work numbers and study ids linked to the labware. */
+  workNumberData: Array<WorkNumberData>;
+  /**
+   * The work numbers and study ids linked to the labware.
+   * @deprecated Use workNumberData
+   */
+  workNumberXeniumStudyIds: Array<WorkNumberData>;
 };
 
 /** A barcode and a sample id. */
@@ -4523,8 +4528,10 @@ export type Work = {
 };
 
 /** A work number and a possible xenium study sequencescape id. */
-export type WorkNumberXeniumStudyId = {
-  __typename?: 'WorkNumberXeniumStudyId';
+export type WorkNumberData = {
+  __typename?: 'WorkNumberData';
+  /** The sequencescape ID of an atera study, if the work is linked to one. */
+  ateraStudyId: Maybe<Scalars['Int']['output']>;
   /** A work number. */
   workNumber: Scalars['String']['output'];
   /** The sequencescape ID of a xenium study, if the work is linked to one. */
