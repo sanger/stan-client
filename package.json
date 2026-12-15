@@ -96,7 +96,6 @@
   },
   "devDependencies": {
     "@arkweid/lefthook": "^0.7.7",
-    "@babel/core": "^8.1.7",
     "@babel/plugin-transform-modules-commonjs": "^8.1.5",
     "@craco/craco": "^7.1.0",
     "@faker-js/faker": "^10.6.0",
