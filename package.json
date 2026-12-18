@@ -102,7 +102,7 @@
     "@graphql-codegen/cli": "^8.0.0",
     "@graphql-codegen/typescript": "^7.0.2",
     "@graphql-codegen/typescript-graphql-request": "^8.0.2",
-    "@graphql-codegen/typescript-operations": "^7.0.1",
+    "@graphql-codegen/typescript-operations": "^7.0.5",
     "@tailwindcss/forms": "^0.5.7",
     "@testing-library/cypress": "^10.0.1",
     "babel-jest": "^29.7.0",
