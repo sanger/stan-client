@@ -70,17 +70,19 @@ describe('Atera Run', () => {
               });
             }
           ),
-          //Cell segmentation is recorded on STAN-0612 only
+          //Cell segmentation is recorded on STAN-0612 only,
+          //and the SGP numbers have Atera studies on STAN-0612 only
           graphql.query<GetAnalyserScanDataQuery, GetAnalyserScanDataQueryVariables>(
             'GetAnalyserScanData',
             ({ variables }) => {
+              const onStan0612 = variables.barcode === 'STAN-0612';
               return HttpResponse.json({
                 data: {
                   analyserScanData: {
-                    workNumberXeniumStudyIds: [
-                      { workNumber: 'SGP1008', xeniumStudyId: 1 },
-                      { workNumber: 'SGP1008', xeniumStudyId: 2 },
-                      { workNumber: 'SGP1009', xeniumStudyId: null }
+                    workNumberData: [
+                      { workNumber: 'SGP1008', xeniumStudyId: 1, ateraStudyId: onStan0612 ? 7 : null },
+                      { workNumber: 'SGP1008', xeniumStudyId: 2, ateraStudyId: onStan0612 ? 7 : null },
+                      { workNumber: 'SGP1009', xeniumStudyId: null, ateraStudyId: onStan0612 ? 8 : null }
                     ],
                     probes: ['Atera human WTA panel', 'Atera custom panel A'],
                     cellSegmentationRecorded: variables.barcode === 'STAN-0612'
@@ -106,6 +108,19 @@ describe('Atera Run', () => {
     it('shows each work number once, and the probe panels', () => {
       cy.findAllByText('SGP1008, SGP1009').should('have.length', 2);
       cy.findAllByText('Atera human WTA panel, Atera custom panel A').should('have.length', 2);
+    });
+    it('shows each Atera study once, and none when no SGP number has one', () => {
+      //The Atera Study ID is the last column
+      cy.contains('td', /^STAN-0612$/)
+        .parent()
+        .find('td')
+        .last()
+        .should('have.text', '7, 8');
+      cy.contains('td', /^STAN-0613$/)
+        .parent()
+        .find('td')
+        .last()
+        .should('have.text', '');
     });
     it('shows a tick when cell segmentation is recorded and a cross when it is not', () => {
       cy.findAllByTestId('passIcon').should('have.length', 1);

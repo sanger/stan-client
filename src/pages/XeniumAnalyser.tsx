@@ -113,13 +113,13 @@ const LabwareAnalyserTable = (labwareForm: AnalyserLabwareForm) => {
             {joinUnique(samples.map((sample) => sample.bioState.name))}
           </TableCell>
           <TableCell className="break-words align-top">
-            {labwareForm.analyserScanData?.workNumberXeniumStudyIds
+            {labwareForm.analyserScanData?.workNumberData
               .map((data) => data.workNumber)
               .filter((workNumber, index, self) => index === self.findIndex((w) => w === workNumber))
               .join(', ')}
           </TableCell>
           <TableCell className="break-words align-top">
-            {labwareForm.analyserScanData?.workNumberXeniumStudyIds
+            {labwareForm.analyserScanData?.workNumberData
               .map((data) => data.xeniumStudyId)
               ?.filter((xeniumStudyId, index, self) => index === self.findIndex((studyId) => studyId === xeniumStudyId))
               .join(', ')}

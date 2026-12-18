@@ -157,6 +157,14 @@ const seeds: Array<CommentFieldsFragment> = [
     text: 'Atera Select 4 slides'
   }),
   commentFactory.build({
+    category: 'Atera run QC',
+    text: 'Machine error'
+  }),
+  commentFactory.build({
+    category: 'Atera run QC',
+    text: 'Software error'
+  }),
+  commentFactory.build({
     category: 'Probe QC',
     text: 'Section detached'
   }),
