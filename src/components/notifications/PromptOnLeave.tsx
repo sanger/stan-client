@@ -1,9 +1,8 @@
 import React from 'react';
-import ReactRouterPrompt from 'react-router-prompt';
 import Modal, { ModalBody, ModalFooter } from '../Modal';
 import BlueButton from '../buttons/BlueButton';
 import WhiteButton from '../buttons/WhiteButton';
-import { BlockerFunction } from 'react-router-dom';
+import { BlockerFunction, useBlocker } from 'react-router-dom';
 
 interface PromptOnLeaveProps {
   /**Should a prompt dialog be displayed?**/
@@ -17,9 +16,13 @@ interface PromptOnLeaveProps {
 }
 
 const PromptOnLeave: React.FC<PromptOnLeaveProps> = ({ when, message, onPromptLeave, onPromptCancel }) => {
+  const blocker = useBlocker(when);
+  const isActive = blocker.state === 'blocked';
+  const onConfirm = () => blocker.state === 'blocked' && blocker.proceed();
+  const onCancel = () => blocker.state === 'blocked' && blocker.reset();
   return (
-    <ReactRouterPrompt when={when}>
-      {({ isActive, onConfirm, onCancel }) => (
+    <>
+      {
         <Modal show={isActive}>
           <ModalBody>
             <div className="my-2 py-2">
@@ -47,8 +50,8 @@ const PromptOnLeave: React.FC<PromptOnLeaveProps> = ({ when, message, onPromptLe
             </BlueButton>
           </ModalFooter>
         </Modal>
-      )}
-    </ReactRouterPrompt>
+      }
+    </>
   );
 };
 export default PromptOnLeave;
