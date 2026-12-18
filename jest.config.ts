@@ -2,11 +2,22 @@
  * For a detailed explanation regarding each configuration property, visit:
  * https://jestjs.io/docs/configuration
  */
-
 import type { Config } from 'jest';
 
+const tsJestOptions = {
+  tsconfig: {
+    module: 'commonjs',
+    moduleResolution: 'node10',
+    allowJs: true
+  }
+};
+
 const config: Config = {
-  preset: 'ts-jest',
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', tsJestOptions],
+    '^.+\\.m?js$': ['babel-jest', { plugins: ['@babel/plugin-transform-modules-commonjs'] }]
+  },
+  transformIgnorePatterns: ['/node_modules/(?!@faker-js/faker)'],
   moduleNameMapper: {
     '\\.(css|less|scss|sass)$': 'identity-obj-proxy'
   },
