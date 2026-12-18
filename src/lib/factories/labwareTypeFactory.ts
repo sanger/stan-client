@@ -155,6 +155,13 @@ export const labwareTypes: Record<LabwareTypeName, Factory<LabwareType>> = {
     numRows: 10,
     numColumns: 4,
     labelType: labelTypeFactory.build({ name: `${LabwareTypeName.SCHOTT_SLIDE} Label` })
+  }),
+  [LabwareTypeName.TISSUE_ADHESION_SLIDE]: labwareTypeFactory.params({
+    __typename: 'LabwareType',
+    name: LabwareTypeName.TISSUE_ADHESION_SLIDE,
+    numRows: 1, //placeholder values TISSUE_ADHESION_SLIDE plate type numrows and numcolumns are defined at the user registration stage
+    numColumns: 1,
+    labelType: labelTypeFactory.build({ name: `${LabwareTypeName.TISSUE_ADHESION_SLIDE} Label` })
   })
 };
 

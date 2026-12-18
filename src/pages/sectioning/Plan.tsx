@@ -32,7 +32,8 @@ const allowedLabwareTypeNames: Array<String> = [
   LabwareTypeName.VISIUM_LP,
   LabwareTypeName.VISIUM_ADH,
   LabwareTypeName.FETAL_WASTE_CONTAINER,
-  LabwareTypeName.XENIUM
+  LabwareTypeName.XENIUM,
+  LabwareTypeName.TISSUE_ADHESION_SLIDE
 ].map((name) => name.toLowerCase());
 
 function Plan() {

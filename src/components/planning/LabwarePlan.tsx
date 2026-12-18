@@ -236,7 +236,8 @@ const LabwarePlan = React.forwardRef<HTMLDivElement, LabwarePlanProps>(
                     {(outputLabware.labwareType.name === LabwareTypeName.VISIUM_LP ||
                       outputLabware.labwareType.name === LabwareTypeName.VISIUM_TO ||
                       outputLabware.labwareType.name === LabwareTypeName.VISIUM_ADH ||
-                      outputLabware.labwareType.name === LabwareTypeName.XENIUM) && (
+                      outputLabware.labwareType.name === LabwareTypeName.XENIUM ||
+                      outputLabware.labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE) && (
                       <>
                         <ScanInput
                           label={'Slide LOT number'}
@@ -569,6 +570,10 @@ function buildValidationSchema(labwareType: LabwareType): Yup.AnyObjectSchema {
     formShape.lotNumber = Yup.string()
       .required()
       .matches(/^\d-\d{4}[A-Z]$/, 'Slide lot number should be in format: Digit, hyphen, 4 digits, uppercase letter');
+  } else if (labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE) {
+    formShape.lotNumber = Yup.string()
+      .required()
+      .matches(/^\d-\d*[A-Z]$/, 'Slide lot number should be in format: Digit, hyphen, digits, uppercase letter');
   }
   return Yup.object().shape(formShape).defined();
 }
