@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import Label from './Label';
 import { Field, FieldAttributes } from 'formik';
 import { FormikErrorMessage } from './index';
@@ -33,11 +33,9 @@ interface SelectProps
   emptyOption?: boolean;
 }
 
-export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ children, emptyOption = false, ...props }, ref) => (
-    <select ref={ref} className={defaultClassNames} {...props}>
-      {emptyOption && <option value="" />}
-      {children}
-    </select>
-  )
+export const Select = ({ children, emptyOption = false, ref, ...props }: SelectProps) => (
+  <select ref={ref} className={defaultClassNames} {...props}>
+    {emptyOption && <option value="" />}
+    {children}
+  </select>
 );

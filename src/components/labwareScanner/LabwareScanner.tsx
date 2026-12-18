@@ -193,9 +193,11 @@ export default function LabwareScanner({
     return subscription.unsubscribe;
   }, [service, onChange, onAdd, onRemove, labwares, removedLabware, cleanedOutAddresses, checkForCleanedOutAddresses]);
 
+  // LOCK is only accepted while idle, so re-send it when the machine returns to idle after a scan in progress
+  const isIdle = current.matches('idle');
   useEffect(() => {
     send(locked ? { type: 'LOCK' } : { type: 'UNLOCK' });
-  }, [send, locked]);
+  }, [send, locked, isIdle]);
 
   useEffect(() => {
     if (slicedInitialLabware.length > 0 && !areInitialsSet) {

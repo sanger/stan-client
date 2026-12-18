@@ -91,8 +91,8 @@ function ReagentTransferSlotMapper({
    * These refs are passed into the Labware components so we can imperatively
    * change their state e.g. deselecting all slots
    */
-  const inputLabwareRef = useRef<LabwareImperativeRef>(null);
-  const outputLabwareRef = useRef<LabwareImperativeRef>(null);
+  const inputLabwareRef = useRef<LabwareImperativeRef>(null!);
+  const outputLabwareRef = useRef<LabwareImperativeRef>(null!);
 
   /**
    * Update machine state when inut/source labware is changed in parent

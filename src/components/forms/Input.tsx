@@ -63,7 +63,7 @@ export default FormikInput;
 interface InputProps extends React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> {
   extraClassName?: string;
 }
-export const Input = React.forwardRef<HTMLInputElement, InputProps>(({ extraClassName, ...rest }, ref) => {
+export const Input = ({ extraClassName, ref, ...rest }: InputProps) => {
   const inputClassNames = classNames(
     {
       'w-full bg-white h-10 disabled:bg-gray-200 text-center': rest.type !== 'checkbox' && rest.type !== 'radio'
@@ -72,7 +72,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(({ extraClas
   );
 
   return <input ref={ref} className={`${inputClassNames} ${extraClassName || ''}`} {...rest} />;
-});
+};
 
 export const FormikCheckbox = ({ label, dataTestId, name, className, ...rest }: Omit<FormikInputProps, 'type'>) => {
   return (

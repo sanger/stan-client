@@ -10,7 +10,7 @@ import { ClientError } from 'graphql-request';
 import { Maybe } from 'yup';
 
 export type AddNewConfigOptionProps = {
-  inputRef: React.RefObject<HTMLInputElement>;
+  inputRef: React.RefObject<HTMLInputElement | null>;
   onSuccess: (object: any) => void;
   onSubmit: (value: string) => Promise<any>;
   onFinish: () => void;
@@ -19,7 +19,7 @@ export type AddNewConfigOptionProps = {
   configName: string;
   returnedDataObject: string;
   /** Reference to the main div of the component, used to detect when the user clicks outside of the component */
-  mainDivRef: React.RefObject<HTMLDivElement>;
+  mainDivRef: React.RefObject<HTMLDivElement | null>;
 };
 
 const AddNewConfigOption = (props: AddNewConfigOptionProps) => {

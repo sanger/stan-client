@@ -46,7 +46,7 @@ interface RadioButtonProps
   extends React.DetailedHTMLProps<React.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement> {
   label: string;
 }
-export const RadioButtonInput = React.forwardRef<HTMLInputElement, RadioButtonProps>((props, ref) => {
+export const RadioButtonInput = ({ ref, ...props }: RadioButtonProps) => {
   const ctx = useContext(RadioGroupContext);
   return (
     <label className="inline-flex items-center">
@@ -54,4 +54,4 @@ export const RadioButtonInput = React.forwardRef<HTMLInputElement, RadioButtonPr
       <span className={`ml-2 ${props.disabled && 'text-gray-400'}`}>{props.label}</span>
     </label>
   );
-});
+};

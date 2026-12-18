@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState, JSX } from 'react';
 import { useMinimumWait } from '../lib/hooks';
 import Splash from '../pages/Splash';
 import { UserFieldsFragment } from '../types/sdk';

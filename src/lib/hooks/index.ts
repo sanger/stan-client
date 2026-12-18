@@ -180,7 +180,7 @@ export function usePrinters() {
  * Hook for tracking the previous value of state or props
  */
 export function usePrevious<T>(value: T): MutableRefObject<T | undefined>['current'] {
-  const ref = useRef<T>();
+  const ref = useRef<T>(null!);
   useEffect(() => {
     ref.current = value;
   }, [value]);
@@ -231,7 +231,7 @@ type UseComponentVisibleParams = {
 
 export function useComponentVisible({ initialIsVisible, onHide }: UseComponentVisibleParams) {
   const [isComponentVisible, setIsComponentVisible] = useState(initialIsVisible);
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null!);
 
   const handleHideDropdown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {

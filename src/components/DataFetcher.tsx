@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import LoadingSpinner from './icons/LoadingSpinner';
 import Warning from './notifications/Warning';
 import WhiteButton from './buttons/WhiteButton';

@@ -11,8 +11,8 @@ interface MenuProps {
 }
 
 const Menu: React.FC<MenuProps> = ({ caption, description, topMostMenu = false, icon, children }) => {
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const menuDropdownRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null!);
+  const menuDropdownRef = useRef<HTMLDivElement>(null!);
   const [menuDropdownOpen, setMenuDropdownOpen] = useState(false);
 
   useOnClickOutside(

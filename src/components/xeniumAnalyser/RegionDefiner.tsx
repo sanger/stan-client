@@ -66,7 +66,7 @@ const RegionDefiner = ({ labwareIndex, slideLayout, renameRegions }: RegionDefin
 
   const analyserLabware = values.labware[labwareIndex];
 
-  const labwareRef = useRef<LabwareImperativeRef>();
+  const labwareRef = useRef<LabwareImperativeRef>(null!);
   const deselectLabwareSlots = React.useCallback(() => {
     labwareRef.current?.deselectAll();
   }, [labwareRef]);

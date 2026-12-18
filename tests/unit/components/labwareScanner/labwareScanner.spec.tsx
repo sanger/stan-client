@@ -242,4 +242,24 @@ describe('LabwareScanner rejectFrozen', () => {
       ).toBeInTheDocument();
     });
   });
+
+  describe('when locked is set by the parent after a labware is added', () => {
+    const LockAfterOne = () => {
+      const [count, setCount] = React.useState(0);
+      return (
+        <LabwareScanner locked={count === 1} onChange={(labwares) => setCount(labwares.length)}>
+          {}
+        </LabwareScanner>
+      );
+    };
+    it('disables the scan input', async () => {
+      render(
+        <React.StrictMode>
+          <LockAfterOne />
+        </React.StrictMode>
+      );
+      await scanLabware('STAN-100');
+      await waitFor(() => expect(screen.getByTestId('input')).toBeDisabled());
+    });
+  });
 });

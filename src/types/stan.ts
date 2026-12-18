@@ -8,7 +8,7 @@ import {
   Size,
   WorkStatus
 } from './sdk';
-import { Location } from 'history';
+import { Location } from 'react-router-dom';
 import { ClientError } from 'graphql-request';
 import { regexSort } from '../lib/helpers';
 import { FunctionComponent } from 'react';

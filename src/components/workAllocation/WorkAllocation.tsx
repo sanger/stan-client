@@ -180,7 +180,7 @@ export default function WorkAllocation() {
   const [addNewProjectCodeCode, setAddNewProjectCodeCode] = React.useState(false);
   const [addNewCostCode, setAddNewCostCode] = React.useState(false);
   const [addNewOmeroProject, setAddNewOmeroProject] = React.useState(false);
-  const addNewConfigOptionInputRef = React.useRef<HTMLInputElement>(null);
+  const addNewConfigOptionInputRef = React.useRef<HTMLInputElement>(null!);
 
   /**Handler to do sorting on user action**/
   const handleSort = React.useCallback(
