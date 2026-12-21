@@ -170,6 +170,11 @@ export const superFrostPlusSlideFactory = unregisteredLabwareFactory.association
 export const schottSlideFactory = unregisteredLabwareFactory.associations({
   labwareType: labwareTypes[LabwareTypeName.SCHOTT_SLIDE].build()
 });
+
+export const tissueAdhesionSlideFactory = unregisteredLabwareFactory.associations({
+  labwareType: labwareTypes[LabwareTypeName.TISSUE_ADHESION_SLIDE].build()
+});
+
 export const labwareFactories: Record<LabwareTypeName, Factory<NewLabwareLayout>> = {
   [LabwareTypeName.TUBE]: tubeFactory,
   [LabwareTypeName.PROVIASETTE]: proviasetteFactory,
@@ -191,7 +196,8 @@ export const labwareFactories: Record<LabwareTypeName, Factory<NewLabwareLayout>
   [LabwareTypeName.VISIUM_LP_CYTASSIST_HD_3_6_5]: visiumLPCytAssistHD365Factory,
   [LabwareTypeName.VISIUM_LP_CYTASSIST_HD_3_11]: visiumLPCytAssistHD311Factory,
   [LabwareTypeName.SUPER_FROST_PLUS_SLIDE]: superFrostPlusSlideFactory,
-  [LabwareTypeName.SCHOTT_SLIDE]: schottSlideFactory
+  [LabwareTypeName.SCHOTT_SLIDE]: schottSlideFactory,
+  [LabwareTypeName.TISSUE_ADHESION_SLIDE]: tissueAdhesionSlideFactory
 };
 
 export const flaggedLabwareLayout = (labwareType: string) => {
