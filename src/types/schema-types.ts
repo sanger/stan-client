@@ -3908,6 +3908,8 @@ export type SectionRegisterContent = {
 export type SectionRegisterLabware = {
   /** The contents of the labware (new sections). */
   contents: Array<SectionRegisterContent>;
+  /** The costing for the labware, if any. */
+  costing?: InputMaybe<SlideCosting>;
   /** The external barcode of this labware. */
   externalBarcode: Scalars['String']['input'];
   /** The name of the type of labware. */

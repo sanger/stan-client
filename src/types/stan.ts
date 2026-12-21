@@ -44,7 +44,7 @@ export enum LabwareTypeName {
   STRIP_TUBE = "8 strip tube",
   SUPER_FROST_PLUS_SLIDE= "SuperFrost Plus slide",
   SCHOTT_SLIDE = "Schott Nexterion Slide H",
-  TISSUE_ADHESION_SLIDE = "Tissue Adhesion Slide"
+  TISSUE_ADHESION_SLIDE = "Tissue adhesion slide"
 }
 
 export type Address = string;

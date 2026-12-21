@@ -168,7 +168,8 @@ const LabwarePlan = React.forwardRef<HTMLDivElement, LabwarePlanProps>(
       outputLabware.labwareType.name === LabwareTypeName.VISIUM_TO ||
       outputLabware.labwareType.name === LabwareTypeName.VISIUM_ADH ||
       outputLabware.labwareType.name === LabwareTypeName.VISIUM_LP ||
-      outputLabware.labwareType.name === LabwareTypeName.XENIUM;
+      outputLabware.labwareType.name === LabwareTypeName.XENIUM ||
+      outputLabware.labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE;
 
     return (
       <motion.div
@@ -224,7 +225,8 @@ const LabwarePlan = React.forwardRef<HTMLDivElement, LabwarePlanProps>(
                     <FormikInput label={''} type={'hidden'} name={'operationType'} value={operationType} />
 
                     {(outputLabware.labwareType.name === LabwareTypeName.VISIUM_LP ||
-                      outputLabware.labwareType.name === LabwareTypeName.XENIUM) && (
+                      outputLabware.labwareType.name === LabwareTypeName.XENIUM ||
+                      outputLabware.labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE) && (
                       <FormikInput
                         name={'barcode'}
                         label={'Barcode'}
@@ -529,6 +531,10 @@ function buildValidationSchema(labwareType: LabwareType): Yup.AnyObjectSchema {
     formShape.barcode = Yup.string()
       .required()
       .matches(/^\d{7}$/, 'Xenium barcode should be a 7-digit number');
+  } else if (labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE) {
+    formShape.barcode = Yup.string()
+      .required()
+      .matches(/^\d{8}$/, 'Tissue Adhesion Slide barcode should be an 8-digit number');
   }
   if (labwareType.name !== LabwareTypeName.FETAL_WASTE_CONTAINER) {
     formShape.plannedActions = Yup.array()
@@ -554,7 +560,8 @@ function buildValidationSchema(labwareType: LabwareType): Yup.AnyObjectSchema {
     labwareType.name === LabwareTypeName.VISIUM_LP ||
     labwareType.name === LabwareTypeName.VISIUM_TO ||
     labwareType.name === LabwareTypeName.VISIUM_ADH ||
-    labwareType.name === LabwareTypeName.XENIUM
+    labwareType.name === LabwareTypeName.XENIUM ||
+    labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE
   ) {
     formShape.costing = Yup.string().oneOf(Object.values(SlideCosting)).required('Slide costing is a required field');
   }
@@ -566,14 +573,13 @@ function buildValidationSchema(labwareType: LabwareType): Yup.AnyObjectSchema {
     formShape.lotNumber = Yup.string()
       .required()
       .matches(/^\d{6,7}$/, 'Slide lot number should be a 6-7 digits number');
-  } else if (labwareType.name === LabwareTypeName.XENIUM) {
+  } else if (
+    labwareType.name === LabwareTypeName.XENIUM ||
+    labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE
+  ) {
     formShape.lotNumber = Yup.string()
       .required()
-      .matches(/^\d-\d{4}[A-Z]$/, 'Slide lot number should be in format: Digit, hyphen, 4 digits, uppercase letter');
-  } else if (labwareType.name === LabwareTypeName.TISSUE_ADHESION_SLIDE) {
-    formShape.lotNumber = Yup.string()
-      .required()
-      .matches(/^\d-\d*[A-Z]$/, 'Slide lot number should be in format: Digit, hyphen, digits, uppercase letter');
+      .matches(/^\d-\d+[A-Z]$/, 'Slide lot number should be in format: Digit, hyphen, digits, uppercase letter');
   }
   return Yup.object().shape(formShape).defined();
 }
