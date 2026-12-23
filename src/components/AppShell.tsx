@@ -373,6 +373,12 @@ function AppShell({ children }: AppShellParams) {
                       icon={<LabwareIcon className="shrink-0 h-6 w-6 text-sdb-400" />}
                       description={'Recording Atera Run QC'}
                     />
+                    <NavLinkMenuItem
+                      caption={'Atera Metrics'}
+                      path={'/lab/atera_metrics'}
+                      icon={<LabwareIcon className="shrink-0 h-6 w-6 text-sdb-400" />}
+                      description={'Recording region of interest metrics and comments for Atera slides'}
+                    />
                   </Menu>
                 </Menu>
               </Authenticated>
@@ -622,6 +628,7 @@ function AppShell({ children }: AppShellParams) {
                     <div className="grid grid-cols-2 ml-2 gap-y-4 gap-x-8">
                       <StanMobileNavLink to="/lab/atera_run">Atera Run</StanMobileNavLink>
                       <StanMobileNavLink to="/lab/atera_run_qc">Atera Run QC</StanMobileNavLink>
+                      <StanMobileNavLink to="/lab/atera_metrics">Atera Metrics</StanMobileNavLink>
                     </div>
                   </div>
                   <Authenticated role={UserRole.Enduser}>
