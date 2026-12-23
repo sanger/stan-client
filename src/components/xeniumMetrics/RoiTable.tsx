@@ -1,6 +1,5 @@
 import DataTable from '../DataTable';
 import { Column, Row } from 'react-table';
-import React from 'react';
 import { LabwareFlaggedFieldsFragment, RoiFieldsFragment } from '../../types/sdk';
 import { alphaNumericSortDefault } from '../../types/stan';
 import { sectionGroupsBySample } from '../../lib/helpers/labwareHelper';
@@ -9,6 +8,8 @@ import { Region } from '../xeniumAnalyser/analyser.types';
 
 type RoiTableProps<T extends RoiFieldsFragment> = {
   actionColumn?: Column<T>;
+  /** Columns shown after the action column, in the order given */
+  extraColumns?: Array<Column<T>>;
   roiColumn?: Column<T>;
   data: Array<Region>;
 };
@@ -65,7 +66,7 @@ export const mapRoisToSectionGroups = (
   });
   return roiSectionsMap;
 };
-const RoiTable = ({ actionColumn, roiColumn, data }: RoiTableProps<any>) => {
+const RoiTable = ({ actionColumn, extraColumns, roiColumn, data }: RoiTableProps<any>) => {
   return (
     <DataTable
       columns={[
@@ -121,7 +122,8 @@ const RoiTable = ({ actionColumn, roiColumn, data }: RoiTableProps<any>) => {
             );
           }
         },
-        ...(actionColumn ? [actionColumn as Column<Region>] : [])
+        ...(actionColumn ? [actionColumn as Column<Region>] : []),
+        ...((extraColumns ?? []) as Array<Column<Region>>)
       ]}
       data={data}
     />
