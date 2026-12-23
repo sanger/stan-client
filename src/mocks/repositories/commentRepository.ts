@@ -165,6 +165,14 @@ const seeds: Array<CommentFieldsFragment> = [
     text: 'Software error'
   }),
   commentFactory.build({
+    category: 'Atera metrics',
+    text: 'Low transcripts'
+  }),
+  commentFactory.build({
+    category: 'Atera metrics',
+    text: 'Low median cell count'
+  }),
+  commentFactory.build({
     category: 'Probe QC',
     text: 'Section detached'
   }),

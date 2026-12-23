@@ -37,6 +37,7 @@ import ProbeHybridisationXenium from '../pages/ProbeHybridisationXenium';
 import XeniumAnalyser from '../pages/XeniumAnalyser';
 import AteraRun from '../pages/AteraRun';
 import AteraRunQC from '../pages/AteraRunQC';
+import AteraMetrics from '../pages/AteraMetrics';
 import CytAssist from '../pages/CytAssist';
 import Staining from '../pages/Staining';
 import ImagingQC from '../pages/ImagingQC';
@@ -357,6 +358,16 @@ const RouteLayout = () => {
               return res.comments;
             }}
             element={<AteraRunQC />}
+          />
+        </Route>
+        <Route element={<AuthLayout />}>
+          <Route
+            path="/lab/atera_metrics"
+            loader={async () => {
+              const res = await stanCore.GetComments({ commentCategory: 'Atera metrics', includeDisabled: false });
+              return res.comments;
+            }}
+            element={<AteraMetrics />}
           />
         </Route>
         <Route element={<AuthLayout />}>
