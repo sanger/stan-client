@@ -1,7 +1,8 @@
 import * as Formik from 'formik';
 import { cleanup, render } from '@testing-library/react';
 import MetricsReader from '../../../../src/components/xeniumMetrics/MetricsReader';
-import { SectionMetricData, XeniumMetricsForm } from '../../../../src/pages/XeniumMetrics';
+import { XeniumMetricsForm } from '../../../../src/pages/XeniumMetrics';
+import { SectionMetricData } from '../../../../src/components/xeniumMetrics/metrics.types';
 import { LabwareFlaggedFieldsFragment } from '../../../../src/types/sdk';
 import { createFlaggedLabware } from '../../../../src/mocks/handlers/flagLabwareHandlers';
 import { describe } from '@jest/globals';

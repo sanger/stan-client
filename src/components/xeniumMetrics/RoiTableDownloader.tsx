@@ -2,7 +2,7 @@ import { Column } from 'react-table';
 import React from 'react';
 import { useDownload } from '../../lib/hooks/useDownload';
 import DownloadIcon from '../icons/DownloadIcon';
-import { SectionMetricData } from '../../pages/XeniumMetrics';
+import { SectionMetricData } from './metrics.types';
 
 type RoiTableDownloaderProps = {
   data: Array<SectionMetricData>;

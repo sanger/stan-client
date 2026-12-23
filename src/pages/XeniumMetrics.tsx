@@ -7,7 +7,6 @@ import { LabwareFlaggedFieldsFragment, RecordMetricsMutation, SampleMetricsReque
 import { StanCoreContext } from '../lib/sdk';
 import Panel from '../components/Panel';
 import RemoveButton from '../components/buttons/RemoveButton';
-import { UploadProgress, UploadResult } from '../components/upload/useUpload';
 import BlueButton from '../components/buttons/BlueButton';
 import * as Yup from 'yup';
 import createFormMachine from '../lib/machines/form/formMachine';
@@ -21,22 +20,8 @@ import WorkNumberSelect from '../components/WorkNumberSelect';
 import { FlaggedBarcodeLink } from '../components/dataTableColumns/labwareColumns';
 import MetricsReader from '../components/xeniumMetrics/MetricsReader';
 import { Row } from 'react-table';
-import { PlannedSectionDetails } from '../lib/machines/layout/layoutContext';
 import RoiTableDownloader from '../components/xeniumMetrics/RoiTableDownloader';
-
-export type Metric = {
-  name: string;
-  value: string;
-};
-
-export type SectionMetricData = {
-  sectionGroups: Array<PlannedSectionDetails>;
-  roi: string;
-  metrics: Array<Metric>;
-  file?: File;
-  uploadInProgress?: UploadProgress;
-  uploadResult?: UploadResult<any>;
-};
+import { SectionMetricData } from '../components/xeniumMetrics/metrics.types';
 
 export type XeniumMetricsForm = {
   workNumber: string;

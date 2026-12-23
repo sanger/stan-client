@@ -7,7 +7,7 @@ import FailIcon from '../icons/FailIcon';
 import UploadIcon from '../icons/UploadIcon';
 import PassIcon from '../icons/PassIcon';
 import { useFormikContext } from 'formik';
-import { Metric, XeniumMetricsForm } from '../../pages/XeniumMetrics';
+import { Metric, MetricsForm } from './metrics.types';
 import Papa from 'papaparse';
 
 interface FileParserProps {
@@ -15,7 +15,7 @@ interface FileParserProps {
 }
 
 const MetricsReader = ({ rowIndex }: FileParserProps) => {
-  const { setFieldValue, setValues, values } = useFormikContext<XeniumMetricsForm>();
+  const { setFieldValue, setValues, values } = useFormikContext<MetricsForm>();
   /**Callback function to handle file change**/
   const onFileChange = React.useCallback(
     async (evt: React.ChangeEvent<HTMLInputElement>) => {
