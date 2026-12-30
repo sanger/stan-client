@@ -99,7 +99,7 @@
     "@babel/plugin-transform-modules-commonjs": "^8.1.5",
     "@craco/craco": "^7.1.0",
     "@faker-js/faker": "^10.6.0",
-    "@graphql-codegen/cli": "^8.0.0",
+    "@graphql-codegen/cli": "^8.0.1",
     "@graphql-codegen/typescript": "^7.0.2",
     "@graphql-codegen/typescript-graphql-request": "^8.0.2",
     "@graphql-codegen/typescript-operations": "^7.0.5",
